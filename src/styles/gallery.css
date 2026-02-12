@@ -1,0 +1,36 @@
+* {
+  padding: 0;
+  margin: 0;
+}
+.galcontainer {
+  position: relative;
+  padding: 10px;
+ background-color: rgb(245, 255, 255);
+}
+.arrow {
+  position: absolute;
+  right: 50px;
+  cursor: pointer;
+  width: 25px;
+  height: 15px;
+  animation: slowBounce 2s ease-in-out infinite;
+}
+@keyframes slowBounce {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+.img {
+  margin-top: 50px;
+}
+@media (max-width:800px){
+    .img {
+  margin-top: 30px;
+}
+}
