@@ -58,7 +58,7 @@ const Cake = () => {
     <div className="cakecontainer">
       <div className="cakeheader">
         <h1>You Know What Time It Is Love</h1>
-        <p>Make a wish, then blow out each candle.</p>
+        <p>Play the sound, make a wish, then blow out each candle.</p>
       </div>
       <div className="cakeandcandle">
         <img

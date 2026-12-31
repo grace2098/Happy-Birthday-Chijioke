@@ -1,6 +1,7 @@
 import React from "react";
 import './App.css';
 import { Routes, Route } from "react-router-dom";
+import Music from "./components/Music";
 import Cake from "../src/pages/Cake";
 import Gallery from "./pages/Gallery";
 import Card from "./pages/Card";
@@ -8,11 +9,7 @@ import Card from "./pages/Card";
 const App = () => {
   return (
     <>
-     <audio
-        src="/My27thBirthday.mp3"
-        autoPlay
-        loop
-      />
+     <Music />
     <Routes>
       <Route path="/" element={<Cake />} />
       <Route path="/Gallery" element={<Gallery />} />
