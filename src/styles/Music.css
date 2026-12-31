@@ -1,7 +1,7 @@
 .music-button {
   position: absolute;
   z-index: 1000;
-  top: 20px;
+  top: 60px;
   right: 20px;
   background-color: #ff69b4;
   color: white;
