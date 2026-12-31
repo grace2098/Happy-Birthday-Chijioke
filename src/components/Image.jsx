@@ -1,45 +1,72 @@
-import React from "react";
-import { useState } from "react";
+import React, { useState } from "react";
 import "../styles/image.css";
-const Image = ({ images }) => {
+
+const captions = {};
+
+const Image = ({ images, chapter }) => {
   const [selectedImage, setSelectedImage] = useState(null);
   const [message, setMessage] = useState("");
-  const messages = [
-    "Ah Ah Fine boy",
-    "Omo you don old oo",
-    "See my G na!!!",
-    "Chai see my cook, do you still remeber the chicken sauce?",
-    "My Own Arc.Chijioke",
-    "Ah ah I'm so proud dude",
-    "My baby boy all grown up",
-    "Na to go find wife for you remain",
-    "God just dey favour you",
-    "Your days are blessed man",
-  ];
+  const messages = [];
 
-  const handleClick = (img) => {
+  const handleClick = (image) => {
     const random = messages[Math.floor(Math.random() * messages.length)];
     setMessage(random);
-    setSelectedImage(img);
+    setSelectedImage(image);
   };
+
   return (
     <>
-      <div className="grid-container">
-        {images.map((img, index) => (
-          <div key={index} className="grid-item">
-            <img
-              src={img}
-              alt={`birthday-${index}`}
-              onClick={() => handleClick(img)}
-            />
-          </div>
-        ))}
-      </div>
+      {images.length > 0 ? (
+        <div
+          className={`grid-container scrapbook-grid scrapbook-grid--${chapter}`}
+        >
+          {images.map((image, index) => (
+            <figure
+              className={`grid-item scrapbook-photo scrapbook-photo--${index % 8}`}
+              key={image.src}
+            >
+              <button
+                type="button"
+                className="photo-button"
+                onClick={() => handleClick(image)}
+                aria-label={`Open memory ${image.name}`}
+              >
+                <img src={image.src} alt="A memory together" loading="lazy" />
+              </button>
+              {captions[image.name] && (
+                <figcaption>{captions[image.name]}</figcaption>
+              )}
+            </figure>
+          ))}
+        </div>
+      ) : (
+        <p className="chapter-empty">
+          Add photos to this folder to fill this chapter.
+        </p>
+      )}
 
       {selectedImage && (
-        <div className="modal" onClick={() => setSelectedImage(null)}>
-          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
-            <img src={selectedImage} alt="" />
+        <div
+          className="modal"
+          onClick={() => setSelectedImage(null)}
+          role="presentation"
+        >
+          <div
+            className="modal-content"
+            onClick={(event) => event.stopPropagation()}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Photo memory"
+          >
+            <button
+              type="button"
+              className="modal-close"
+              onClick={() => setSelectedImage(null)}
+              aria-label="Close photo"
+            >
+              ×
+            </button>
+            <img src={selectedImage.src} alt="A memory together" />
             <p className="modal-message">{message}</p>
           </div>
         </div>

@@ -1,38 +1,112 @@
-*{
-    margin: 0;
-    padding: 0;
-    font-family: sans-serif;
-}
-.cakecontainer{
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    padding: 50px 30px;
-    gap: 50px;
-    background-color: rgb(254, 255, 255);
-}
-.cakeheader{
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-.cakeheader h1{
-    /* width: 80%; */
-    text-align: center;
-    font: 2em sans-serif;
-
-}
-.cakeandcandle{
+.cakecontainer {
+  --paper: #f5f0df;
+  --ink: #1b2630;
+  --coral: #e85f4a;
+  --mint: #b7d9c7;
   position: relative;
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 34px;
+  overflow: hidden;
+  padding: 52px 24px 72px;
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image: radial-gradient(#d7cfb6 0.65px, transparent 0.65px);
+  background-size: 15px 15px;
 }
-
+.cakeheader {
+  z-index: 1;
+  text-align: center;
+}
+.cakeheader h1 {
+  max-width: 760px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.2rem, 7vw, 4.2rem);
+  font-weight: 500;
+  line-height: 1.05;
+}
+.cakeheader p {
+  margin-top: 14px;
+  color: #53605e;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.1rem;
+  font-style: italic;
+}
+.cakeandcandle {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 440px);
+}
 .candle-wrapper {
   position: absolute;
+  width: 25px;
+  top: 0;
+  transform: translateX(-50%);
 }
-.cakeandcandle img{
-    height: 350px;
-    width: 320px;
-    /* object-fit: cover; */
+.cakeandcandle > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 62px;
+  object-fit: contain;
+}
+.confetti {
+  position: fixed;
+  z-index: 5;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.confetti-piece {
+  position: absolute;
+  top: -12px;
+  width: 9px;
+  height: 15px;
+  border-radius: 2px;
+  background: var(--confetti-color);
+  animation: confetti-fall 2.4s cubic-bezier(0.2, 0.65, 0.35, 1) forwards;
+}
+.confetti-piece:nth-child(4n) {
+  --confetti-color: #e85f4a;
+}
+.confetti-piece:nth-child(4n + 1) {
+  --confetti-color: #f1c96b;
+}
+.confetti-piece:nth-child(4n + 2) {
+  --confetti-color: #75a8bd;
+}
+.confetti-piece:nth-child(4n + 3) {
+  --confetti-color: #6a9c79;
+}
+.confetti-piece:nth-child(odd) {
+  width: 7px;
+  height: 11px;
+}
+.confetti-piece:nth-child(3n) {
+  border-radius: 50%;
+}
+@keyframes confetti-fall {
+  0% {
+    transform: translate3d(0, -5vh, 0) rotate(0deg);
+  }
+  100% {
+    transform: translate3d(24px, 110vh, 0) rotate(720deg);
+  }
+}
+@media (max-width: 600px) {
+  .cakecontainer {
+    gap: 24px;
+    padding: 48px 20px;
+  }
+  .cakeandcandle {
+    width: min(100%, 360px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .confetti-piece {
+    animation-duration: 1ms;
+  }
 }

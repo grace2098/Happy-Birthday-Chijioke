@@ -1,31 +1,97 @@
-.cardcontainer{
-    width: 100%;
-     min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background-color: rgb(245, 255, 255);
- 
+.cardcontainer {
+  --ink: #1b2630;
+  --paper: #f5f0df;
+  --paper-shadow: #d7cfb6;
+  --coral: #e85f4a;
+  --mint: #b7d9c7;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 42px 18px 70px;
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image: radial-gradient(#d7cfb6 0.65px, transparent 0.65px);
+  background-size: 15px 15px;
 }
-.note{
-    /* margin-top: 100px; */
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 10px;
-    text-align: center;
-    font-family:sans-serif;
-    /* font-style: italic; */
-    line-height: 25px;
-    background-color: rgba(185, 80, 185, 0.333);
-    padding: 20px;
-    border-radius: 15px;
-
+.letter-page {
+  position: relative;
+  width: min(100%, 820px);
+  min-height: 1500px;
+  padding: 0 34px 0 92px;
+  border: 1px solid rgba(27, 38, 48, 0.22);
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(
+      90deg,
+      transparent 0 66px,
+      rgba(232, 95, 74, 0.5) 66px 68px,
+      transparent 68px
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0 39px,
+      rgba(27, 38, 48, 0.18) 39px 40px
+    );
+  box-shadow:
+    0 12px 30px rgba(27, 38, 48, 0.18),
+    inset 0 0 45px rgba(215, 207, 182, 0.35);
 }
-@media (max-width:800px){
-   .cardcontainer{
-    padding: 30px 20px;
-   }
+.letter-page::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 24px;
+  border-bottom: 1px solid rgba(27, 38, 48, 0.18);
+  background: repeating-radial-gradient(
+    circle at 12px 0,
+    var(--mint) 0 4px,
+    transparent 5px 22px
+  );
+  content: "";
+  opacity: 0.65;
+}
+.letter-writing {
+  display: block;
+  width: 100%;
+  min-height: 1500px;
+  padding: 44px 0 40px;
+  border: 0;
+  outline: 0;
+  color: var(--ink);
+  background: transparent;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.15rem;
+  line-height: 40px;
+  resize: none;
+}
+.letter-writing:focus-visible {
+  outline: 2px solid rgba(232, 95, 74, 0.4);
+  outline-offset: 4px;
+}
+@media (max-width: 600px) {
+  .cardcontainer {
+    padding: 20px 10px 40px;
+  }
+  .letter-page {
+    min-height: 1250px;
+    padding-right: 16px;
+    padding-left: 58px;
+    background-image:
+      linear-gradient(
+        90deg,
+        transparent 0 42px,
+        rgba(232, 95, 74, 0.5) 42px 44px,
+        transparent 44px
+      ),
+      repeating-linear-gradient(
+        to bottom,
+        transparent 0 39px,
+        rgba(27, 38, 48, 0.18) 39px 40px
+      );
+  }
+  .letter-writing {
+    min-height: 1250px;
+    font-size: 1rem;
+  }
 }
