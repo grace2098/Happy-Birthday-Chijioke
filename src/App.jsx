@@ -9,7 +9,8 @@ const App = () => {
   return (
     <>
      <audio
-        src="/My 27th Birthday.mp3"
+        src="/My27thBirthday.mp3"
+        controls
         autoPlay
         loop
       />
